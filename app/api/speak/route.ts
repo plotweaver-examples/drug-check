@@ -5,6 +5,7 @@ import { voice } from '@/lib/server/models';
 import { verify } from '@/lib/server/token';
 import { isLanguage } from '@/lib/languages';
 import type { SpokenText } from '@/lib/types';
+import { countUse } from '@/lib/server/usage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -20,6 +21,7 @@ export async function POST(request: Request): Promise<Response> {
     const v = voice();
     const text = await v.translate(context.script, 'en', language);
     const spoken: SpokenText = await v.speak(text, language);
+    countUse('listens', request);
     return Response.json(spoken);
   } catch (error) {
     return failFrom(error, 'Speaking');

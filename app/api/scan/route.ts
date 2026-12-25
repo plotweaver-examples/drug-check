@@ -7,6 +7,7 @@ import { readPack } from '@/lib/server/pack';
 import { loadSmpc } from '@/lib/server/smpc';
 import { writeScript } from '@/lib/server/script';
 import { sign } from '@/lib/server/token';
+import { countUse } from '@/lib/server/usage';
 import { judge } from '@/lib/server/verdict';
 import type { ScanContext } from '@/lib/server/context';
 import type { GreenbookRecord, PackReading, ScanResult } from '@/lib/types';
@@ -53,5 +54,6 @@ export async function POST(request: Request): Promise<Response> {
     script,
     token: sign(context, scanSecret()),
   };
+  countUse('scans', request);
   return Response.json(result);
 }

@@ -1,5 +1,6 @@
 import type { Language } from '@/lib/languages';
 import type { AskResult, ScanResult, SpokenText } from '@/lib/types';
+import { sourceHeaders } from './source';
 
 async function read<T>(response: Response): Promise<T> {
   const body = (await response.json().catch(() => null)) as (T & { error?: string }) | null;
@@ -10,14 +11,14 @@ async function read<T>(response: Response): Promise<T> {
 export async function scan(photo: Blob): Promise<ScanResult> {
   const form = new FormData();
   form.append('image', photo, 'pack.jpg');
-  return read(await fetch('/api/scan', { method: 'POST', body: form }));
+  return read(await fetch('/api/scan', { method: 'POST', body: form, headers: sourceHeaders() }));
 }
 
 export async function speak(token: string, language: Language): Promise<SpokenText> {
   return read(
     await fetch('/api/speak', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...sourceHeaders() },
       body: JSON.stringify({ token, language }),
     }),
   );
@@ -28,7 +29,7 @@ export async function ask(token: string, wav: Uint8Array, language: Language): P
   form.append('token', token);
   form.append('language', language);
   form.append('audio', new Blob([wav as BlobPart], { type: 'audio/wav' }), 'question.wav');
-  return read(await fetch('/api/ask', { method: 'POST', body: form }));
+  return read(await fetch('/api/ask', { method: 'POST', body: form, headers: sourceHeaders() }));
 }
 
 export function audioUrl(spoken: SpokenText): string {

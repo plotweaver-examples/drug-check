@@ -7,6 +7,7 @@ import { claude, voice } from '@/lib/server/models';
 import { verify } from '@/lib/server/token';
 import { isLanguage, type Language } from '@/lib/languages';
 import type { AskResult } from '@/lib/types';
+import { countUse } from '@/lib/server/usage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -46,6 +47,7 @@ export async function POST(request: Request): Promise<Response> {
       answerEnglish: reply.answer,
       answer: spoken,
     };
+    countUse('questions', request);
     return Response.json(result);
   } catch (error) {
     return failFrom(error, 'Answering');
