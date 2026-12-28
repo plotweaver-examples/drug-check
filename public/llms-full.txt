@@ -34,4 +34,4 @@ The app saves nothing. The photo stays in the browser while the result is on scr
 
 ## Source code
 
-https://github.com/sholajegede/drug-check
+https://github.com/plotweaver-examples/drug-check

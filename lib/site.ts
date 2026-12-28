@@ -5,7 +5,7 @@ export const SITE = {
   title: 'Drug Check: is your drug original? Check a NAFDAC number in your language',
   description:
     'Take a photo of a drug pack. Drug Check tells you if the NAFDAC number belongs to that drug and reads the pack to you in English, Pidgin, Yorùbá, Hausa or Igbo.',
-  repo: 'https://github.com/sholajegede/drug-check',
+  repo: 'https://github.com/plotweaver-examples/drug-check',
   author: {
     name: 'Shola Jegede',
     url: 'https://sholajegede.com',

@@ -19,6 +19,6 @@ Built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweave
 
 ## Source
 
-- [Code on GitHub](https://github.com/sholajegede/drug-check)
+- [Code on GitHub](https://github.com/plotweaver-examples/drug-check)
 - [NAFDAC Greenbook](https://greenbook.nafdac.gov.ng/)
 - [Plotweaver](https://plotweaver.app)
