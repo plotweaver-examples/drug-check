@@ -7,6 +7,7 @@ import type { ScanResult } from '@/lib/types';
 import { Camera } from './camera';
 import { Checking } from './checking';
 import { Result } from './result';
+import { PlotWeaverLockup } from './plotweaver-brand';
 
 type State =
   | { step: 'camera'; error?: string }
@@ -44,7 +45,7 @@ export function ScanApp() {
     <main className="app">
       <header className="bar">
         <h1 className="brand">
-          Drug <mark>Check</mark>
+          <PlotWeaverLockup name="Drug Check" />
         </h1>
         <span className="pill">5 languages</span>
       </header>
@@ -61,7 +62,7 @@ export function ScanApp() {
       )}
 
       <footer className="foot">
-        Voices, translation and speech recognition by Plotweaver. Pack reading by Claude. Records
+        Voices, translation and speech recognition by PlotWeaver. Pack reading by Claude. Records
         from the NAFDAC Greenbook. This is a demo, not medical advice.
       </footer>
     </main>

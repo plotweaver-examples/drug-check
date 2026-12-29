@@ -2,7 +2,7 @@
 
 > Drug Check is a free web app for Nigeria that tells you whether a drug pack is what it says it is. You take a photo of the pack, it reads the NAFDAC registration number, looks it up in the NAFDAC Greenbook, and checks that the medicine registered under that number matches the name, active ingredient and strength on the pack. It then reads the result and the pack's directions aloud in English, Nigerian Pidgin, Yorùbá, Hausa or Igbo, and answers spoken questions. It runs in the phone browser at https://drug-check.sholajegede.com with no app to install. It is a demo, not medical advice.
 
-Built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweaver.app), the voice AI platform for African languages. Plotweaver does the translation, speech and speech recognition; Claude reads the pack and answers questions.
+Built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app), the voice AI platform for African languages. PlotWeaver does the translation, speech and speech recognition; Claude reads the pack and answers questions.
 
 ## Use it
 
@@ -21,4 +21,4 @@ Built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweave
 
 - [Code on GitHub](https://github.com/plotweaver-examples/drug-check)
 - [NAFDAC Greenbook](https://greenbook.nafdac.gov.ng/)
-- [Plotweaver](https://plotweaver.app)
+- [PlotWeaver](https://plotweaver.app)

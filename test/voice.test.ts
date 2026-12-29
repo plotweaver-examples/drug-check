@@ -14,7 +14,7 @@ describe('chunks', () => {
 });
 
 describe('translate', () => {
-  it('sends each chunk to Plotweaver and joins the result', async () => {
+  it('sends each chunk to PlotWeaver and joins the result', async () => {
     const fetchFn = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
       const { text } = JSON.parse(String(init?.body)) as { text: string };
       return Response.json({ translated_text: `[${text}]` });

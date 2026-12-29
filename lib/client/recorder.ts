@@ -19,7 +19,7 @@ registerProcessor('tap', Tap);
 `;
 
 /**
- * Records the microphone as WAV. Browsers record WebM or MP4 by default, which Plotweaver's
+ * Records the microphone as WAV. Browsers record WebM or MP4 by default, which PlotWeaver's
  * transcription does not take, so this taps raw samples and writes the WAV itself.
  */
 export class Recorder {

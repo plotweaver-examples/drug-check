@@ -90,7 +90,7 @@ export function About() {
       </div>
 
       <p className="small">
-        Built by <a href={SITE.author.url}>Shola Jegede</a> on <a href="https://plotweaver.app">Plotweaver</a>. The
+        Built by <a href={SITE.author.url}>Shola Jegede</a> on <a href="https://plotweaver.app">PlotWeaver</a>. The
         code is on <a href={SITE.repo}>GitHub</a>.
       </p>
     </section>

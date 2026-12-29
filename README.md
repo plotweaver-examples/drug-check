@@ -8,7 +8,7 @@ Is your drug original? Take a photo of a drug pack and Drug Check answers. It re
 
 A registration number on its own proves very little, because a fake pack can print a real one. What matters is whether the number belongs to this medicine. So Drug Check compares two things: what is printed on the pack (name, active ingredient, strength) and what NAFDAC registered under that number. When they disagree, it says so in plain words.
 
-The other half is language. A leaflet in English doesn't help someone who reads Yorùbá better, or who doesn't read at all. Plotweaver translates the result into the language the person picks and speaks it. It also understands questions asked out loud, including ones that mix English and a Nigerian language in one sentence.
+The other half is language. A leaflet in English doesn't help someone who reads Yorùbá better, or who doesn't read at all. PlotWeaver translates the result into the language the person picks and speaks it. It also understands questions asked out loud, including ones that mix English and a Nigerian language in one sentence.
 
 ## What it says, and what it won't
 
@@ -32,9 +32,9 @@ What gets read aloud is written from a template, not by a model. It only repeats
 2. Claude reads the printed text: the NAFDAC number, name, ingredients, strengths, expiry, directions and warnings.
 3. The server looks the number up in the [NAFDAC Greenbook](https://greenbook.nafdac.gov.ng/). The Greenbook has no API. Its search page loads results from a DataTables endpoint, and its number search matches any number that contains the text, so the server keeps only the exact match.
 4. The server compares the pack with the record and writes the script that will be read aloud. It signs the result and sends it back to the browser, so no database is needed.
-5. When you pick a language, `/api/speak` translates the script with Plotweaver (`POST /v1/translations`) and voices it (`POST /v1/speech`).
+5. When you pick a language, `/api/speak` translates the script with PlotWeaver (`POST /v1/translations`) and voices it (`POST /v1/speech`).
 6. When the scan matches a record that links an SmPC (the official summary of product characteristics, with uses, doses and side effects), the server downloads it from NAFDAC and keeps it in memory. Most of the leaflet's instructions are in it, so nobody has to photograph the leaflet.
-7. When you tap to ask, the browser records WAV until you stop talking and sends it to `/api/ask`. Plotweaver transcribes the question with the medical word list and the drug names from this pack, and detects which language you spoke. The question is translated to English for Claude, and Claude answers from the pack, the record and the SmPC. The answer is translated back and spoken in the same language.
+7. When you tap to ask, the browser records WAV until you stop talking and sends it to `/api/ask`. PlotWeaver transcribes the question with the medical word list and the drug names from this pack, and detects which language you spoke. The question is translated to English for Claude, and Claude answers from the pack, the record and the SmPC. The answer is translated back and spoken in the same language.
 
 Packs print in capitals, and speech engines read a word in capitals letter by letter. Before anything is spoken, capital words become ordinary words, except real short forms such as NAFDAC and BP.
 
@@ -42,11 +42,11 @@ Speech and transcription go through [`plotweaver-ai-provider`](https://www.npmjs
 
 ## Your photo and your voice
 
-The app saves nothing. The photo lives in the browser's memory while the result is on screen, and the server passes it straight to Claude to read the label without writing it anywhere. Anthropic's API deletes inputs within 30 days ([data retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)). A spoken question goes to Plotweaver to be transcribed, and its text goes to Claude to be answered.
+The app saves nothing. The photo lives in the browser's memory while the result is on screen, and the server passes it straight to Claude to read the label without writing it anywhere. Anthropic's API deletes inputs within 30 days ([data retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)). A spoken question goes to PlotWeaver to be transcribed, and its text goes to Claude to be answered.
 
 ## Run it
 
-You need Node 22 or later, a Plotweaver API key and an Anthropic API key.
+You need Node 22 or later, a PlotWeaver API key and an Anthropic API key.
 
 ```bash
 npm install

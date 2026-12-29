@@ -50,10 +50,10 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch): Voic
       return translateChunk(text, source, target, 1);
     }
     if (!response.ok) {
-      throw new VoiceError(`Plotweaver translation failed (${response.status})`, response.status);
+      throw new VoiceError(`PlotWeaver translation failed (${response.status})`, response.status);
     }
     const body = (await response.json()) as { translated_text?: string };
-    if (!body.translated_text) throw new VoiceError('Plotweaver returned no translation', 502);
+    if (!body.translated_text) throw new VoiceError('PlotWeaver returned no translation', 502);
     return body.translated_text;
   }
 
@@ -100,7 +100,7 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch): Voic
 
 /**
  * Long text is slow to voice or translate in one request, so it is cut at sentence ends and the
- * pieces run side by side, a few at a time to stay inside Plotweaver's limits, in order.
+ * pieces run side by side, a few at a time to stay inside PlotWeaver's limits, in order.
  */
 export async function inParallel<T, R>(items: T[], work: (item: T) => Promise<R>, limit = PARALLEL): Promise<R[]> {
   const results = new Array<R>(items.length);
