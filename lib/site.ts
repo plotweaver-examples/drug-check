@@ -1,6 +1,6 @@
 /** One place for the facts every page, preview and crawler file repeats. */
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://drug-check.sholajegede.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://plotweaver-drug-check.vercel.app',
   name: 'Drug Check',
   title: 'Drug Check: is your drug original? Check a NAFDAC number in your language',
   description:
