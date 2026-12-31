@@ -43,7 +43,7 @@ const app = {
     'Answers spoken questions from the pack and the NAFDAC product summary',
   ],
   areaServed: { '@type': 'Country', name: 'Nigeria' },
-  author: { '@type': 'Person', ...SITE.author },
+  author: { '@type': 'Organization', ...SITE.author },
   codeRepository: SITE.repo,
 };
 
@@ -90,7 +90,7 @@ export function About() {
       </div>
 
       <p className="small">
-        Built by <a href={SITE.author.url}>Shola Jegede</a> on <a href="https://plotweaver.app">PlotWeaver</a>. The
+        Built by <a href={SITE.author.url}>PlotWeaver</a>. The
         code is on <a href={SITE.repo}>GitHub</a>.
       </p>
     </section>

@@ -7,9 +7,9 @@ export const SITE = {
     'Take a photo of a drug pack. Drug Check tells you if the NAFDAC number belongs to that drug and reads the pack to you in English, Pidgin, Yorùbá, Hausa or Igbo.',
   repo: 'https://github.com/plotweaver-examples/drug-check',
   author: {
-    name: 'Shola Jegede',
-    url: 'https://sholajegede.com',
-    sameAs: ['https://github.com/sholajegede', 'https://x.com/wani_shola', 'https://www.linkedin.com/in/sholajegede'],
+    name: 'PlotWeaver',
+    url: 'https://plotweaver.app',
+    sameAs: ['https://github.com/PlotweaverAI'],
   },
 } as const;
 

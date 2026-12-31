@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    creator: '@wani_shola',
     title: 'Drug Check: is your drug original?',
     description: SITE.description,
   },

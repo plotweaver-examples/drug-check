@@ -1,6 +1,6 @@
 # Drug Check: full description
 
-Drug Check (https://plotweaver-drug-check.vercel.app) answers one question for people in Nigeria: is this drug original? It is a free web app that runs in a phone browser. It was built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app). It is a demo, not medical advice.
+Drug Check (https://plotweaver-drug-check.vercel.app) answers one question for people in Nigeria: is this drug original? It is a free web app that runs in a phone browser. It was built by PlotWeaver (https://plotweaver.app). It is a demo, not medical advice.
 
 ## What it does
 
